@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title d-flex align-items-center mb-3">
+                    <i class="bi bi-plus-circle-fill text-primary me-2"></i>
+                    添加新产品
+                </h5>
+                <form id="add-product-form">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="ASIN (e.g. B08N5KWB9H)" 
+                               id="asin-input" required pattern="[A-Z0-9]{10}" title="请输入10位大写字母或数字的ASIN">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-plus-lg"></i> 追踪
+                        </button>
+                    </div>
+                    <small class="text-muted mt-1 d-block">输入10位Amazon ASIN，例如 B08N5KWB9H</small>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title d-flex align-items-center mb-3">
+                    <i class="bi bi-toggles text-info me-2"></i>
+                    数据模式
+                </h5>
+                <div class="d-flex align-items-center">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="data-mode-switch" checked>
+                        <label class="form-check-label fw-bold" for="data-mode-switch" id="data-mode-label">
+                            真实数据模式
+                        </label>
+                    </div>
+                    <div class="ms-3">
+                        <span class="badge bg-success" id="data-mode-badge">LIVE</span>
+                    </div>
+                </div>
+                <small class="text-muted mt-2 d-block" id="data-mode-desc">
+                    当前使用真实Amazon数据，支持实时抓取
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5 class="card-title mb-0 d-flex align-items-center">
+                    <i class="bi bi-list-ul text-primary me-2"></i>
+                    产品监控列表
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-0">ASIN</th>
+                                <th class="border-0">标题</th>
+                                <th class="border-0">价格</th>
+                                <th class="border-0">评论</th>
+                                <th class="border-0">BSR</th>
+                                <th class="border-0">日销量</th>
+                                <th class="border-0">机会评分</th>
+                                <th class="border-0">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-table">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h6 class="card-title mb-0 d-flex align-items-center">
+                    <i class="bi bi-graph-up text-success me-2"></i>
+                    7天销量趋势
+                </h6>
+                <small class="text-muted">
+                    <i class="bi bi-cursor-fill"></i> 
+                    选中: <span id="selected-asin" class="text-primary fw-bold">点击选择</span>
+                </small>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="overview-chart"></canvas>
+                </div>
+                <div id="overview-empty" class="text-center text-muted p-4" style="display:none;">
+                    <i class="bi bi-graph-down opacity-50" style="font-size: 2rem;"></i>
+                    <div class="mt-2">暂无趋势数据</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize overview chart
+    // Chart is now created and updated in main.js based on selected ASIN
+</script>
+{% endblock %}

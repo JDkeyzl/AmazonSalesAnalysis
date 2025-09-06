@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-gradient bg-primary text-white border-0">
+                <h6 class="card-title mb-0 d-flex align-items-center">
+                    <i class="bi bi-box-seam me-2"></i>
+                    <span id="product-title">加载中...</span>
+                </h6>
+            </div>
+            <div class="card-body">
+                <div id="product-meta">
+                    <div class="text-center text-muted p-4">
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                        <div class="mt-2">加载产品信息中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <ul class="nav nav-tabs card-header-tabs" id="chartTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active d-flex align-items-center" data-bs-toggle="tab" href="#price-tab">
+                            <i class="bi bi-currency-dollar me-1"></i> 价格趋势
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center" data-bs-toggle="tab" href="#bsr-tab">
+                            <i class="bi bi-trophy me-1"></i> BSR排名
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center" data-bs-toggle="tab" href="#sales-tab">
+                            <i class="bi bi-graph-up-arrow me-1"></i> 销量估算
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="price-tab">
+                        <div class="chart-container">
+                            <canvas id="price-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="bsr-tab">
+                        <div class="chart-container">
+                            <canvas id="bsr-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="sales-tab">
+                        <div class="chart-container">
+                            <canvas id="sales-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
